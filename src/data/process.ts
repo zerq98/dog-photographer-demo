@@ -11,7 +11,7 @@ export const processSteps: ProcessStep[] = [
     number: 1,
     title: 'Umawiamy się',
     description:
-      'Wybierasz pakiet i termin. Rozmawiamy o Twoim psie — co lubi, czego nie, gdzie czuje się najlepiej.',
+      'Wybierasz pakiet i termin. Rozmawiamy o Twoim psie - co lubi, czego nie, gdzie czuje się najlepiej.',
   },
   {
     id: '2',

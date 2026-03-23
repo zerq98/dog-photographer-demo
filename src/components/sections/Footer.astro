@@ -1,0 +1,104 @@
+---
+import { siteConfig } from '@/data/site'
+import { navLinks } from '@/data/navigation'
+
+const { name, tagline, location, email, phone, instagram, author } = siteConfig
+const currentYear = new Date().getFullYear()
+
+const techStack = ['Astro', 'React', 'Tailwind CSS', 'shadcn/ui', 'TypeScript']
+---
+
+<footer class="bg-footer-bg text-[#F3ECE4]">
+  <div class="mx-auto max-w-[var(--max-width)] px-6 py-12 md:px-8 md:py-16">
+    {/* 3-column grid on desktop, stacked on mobile */}
+    <div class="grid gap-10 md:grid-cols-3 md:gap-8">
+
+      {/* Column 1: Contact */}
+      <div>
+        <p class="mb-1 font-heading text-xl">{name}</p>
+        <p class="mb-6 text-sm text-[#F3ECE4]/60">{tagline} · {location}</p>
+
+        <ul class="space-y-2 text-sm">
+          <li>
+            <a
+              href={`mailto:${email}`}
+              class="transition-colors duration-150 hover:text-brand-accent"
+            >
+              {email}
+            </a>
+          </li>
+          <li>
+            <a
+              href={`tel:${phone.replace(/\s/g, '')}`}
+              class="transition-colors duration-150 hover:text-brand-accent"
+            >
+              {phone}
+            </a>
+          </li>
+          <li>
+            <a
+              href={instagram}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="transition-colors duration-150 hover:text-brand-accent"
+            >
+              Instagram
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      {/* Column 2: Navigation */}
+      <div>
+        <p class="mb-4 text-sm font-semibold uppercase tracking-wider text-[#F3ECE4]/40">
+          Nawigacja
+        </p>
+        <ul class="space-y-2 text-sm">
+          {navLinks.map((link) => (
+            <li>
+              <a
+                href={link.href}
+                class="transition-colors duration-150 hover:text-brand-accent"
+              >
+                {link.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      {/* Column 3: Demo project info */}
+      <div>
+        <p class="mb-4 text-sm font-semibold uppercase tracking-wider text-[#F3ECE4]/40">
+          Projekt demo
+        </p>
+        <p class="mb-4 text-sm leading-relaxed text-[#F3ECE4]/70">
+          Landing page zaprojektowany i zakodowany od zera przez{' '}
+          <a
+            href={author.website}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-[#F3ECE4] underline underline-offset-2 transition-colors duration-150 hover:text-brand-accent"
+          >
+            {author.name}
+          </a>.
+          Projekt portfolio - nie przedstawia prawdziwych usług oraz danych.
+        </p>
+
+        {/* Tech stack tags */}
+        <div class="flex flex-wrap gap-2">
+          {techStack.map((tech) => (
+            <span class="rounded-full border border-[#F3ECE4]/15 px-3 py-1 text-xs text-[#F3ECE4]/50">
+              {tech}
+            </span>
+          ))}
+        </div>
+      </div>
+    </div>
+
+    {/* Copyright */}
+    <div class="mt-10 border-t border-[#F3ECE4]/10 pt-6 text-center text-xs text-[#F3ECE4]/40">
+      <p>© {currentYear} {name} - projekt demo. Wszelkie dane są fikcyjne.</p>
+    </div>
+  </div>
+</footer>

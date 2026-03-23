@@ -1,67 +1,64 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro'
-import { testimonials } from '../data/testimonials'
+import Navbar from '../components/sections/Navbar.astro'
+import Hero from '../components/sections/Hero.astro'
+import Portfolio from '../components/sections/Portfolio.astro'
+import Testimonials from '../components/sections/Testimonials.astro'
+import Process from '../components/sections/Process.astro'
+import Packages from '../components/sections/Packages.astro'
+import FinalCta from '../components/sections/FinalCta.astro'
+import Footer from '../components/sections/Footer.astro'
+import Faq from '../components/sections/Faq'
+import BookingModal from '../components/BookingModal'
 import { faqItems } from '../data/faq'
-import { packages } from '../data/packages'
-import { processSteps } from '../data/process'
 ---
 
 <BaseLayout>
   <!-- NAV -->
-  <nav id="main-nav" aria-label="Nawigacja główna">
-    <!-- TODO: Implement sticky nav with hamburger (mobile) / inline links (desktop) -->
-  </nav>
+  <Navbar />
 
   <main id="main-content">
     <!-- HERO -->
-    <section id="hero" aria-label="Hero">
-      <!-- TODO: Hero section with headline, subheadline, CTAs, hero image -->
-    </section>
+    <Hero />
 
     <!-- PORTFOLIO -->
-    <section id="portfolio" class="scroll-reveal" aria-labelledby="portfolio-heading">
-      <h2 id="portfolio-heading">Portfolio</h2>
-      <!-- TODO: Masonry-lite gallery grid -->
-    </section>
+    <Portfolio />
 
     <!-- TESTIMONIALS -->
-    <section id="testimonials" class="scroll-reveal" aria-labelledby="testimonials-heading">
-      <h2 id="testimonials-heading">Co mówią klienci</h2>
-      <!-- TODO: Testimonial cards -->
-    </section>
+    <Testimonials />
 
     <!-- PROCESS -->
-    <section id="process" class="scroll-reveal" aria-labelledby="process-heading">
-      <h2 id="process-heading">Jak wygląda sesja</h2>
-      <!-- TODO: 3-step process -->
-    </section>
+    <Process />
 
     <!-- PACKAGES -->
-    <section id="packages" class="scroll-reveal" aria-labelledby="packages-heading">
-      <h2 id="packages-heading">Pakiety</h2>
-      <!-- TODO: 3 pricing cards -->
-    </section>
+    <Packages />
 
     <!-- FAQ -->
-    <section id="faq" class="scroll-reveal" aria-labelledby="faq-heading">
-      <h2 id="faq-heading">Najczęstsze pytania</h2>
-      <!-- TODO: Accordion (shadcn) -->
+    <section id="faq" class="scroll-reveal bg-surface py-16 md:py-24" aria-labelledby="faq-heading">
+      <div class="mx-auto max-w-[var(--max-width)] px-6 md:px-8">
+        <div class="mx-auto max-w-3xl">
+          <h2 id="faq-heading" class="mb-4 text-center font-heading text-[30px] leading-[1.15] text-text-primary md:text-[42px]">
+            Najczęstsze pytania
+          </h2>
+          <p class="mb-8 text-center text-[15px] leading-[1.6] text-text-muted md:mb-10 md:text-base">
+            Odpowiedzi na pytania, które najczęściej pojawiają się przed sesją.
+          </p>
+          <Faq items={faqItems} client:visible />
+        </div>
+      </div>
     </section>
 
     <!-- FINAL CTA -->
-    <section id="final-cta" class="scroll-reveal" aria-label="Zarezerwuj sesję">
-      <!-- TODO: Final CTA section -->
-    </section>
+    <FinalCta />
   </main>
 
   <!-- FOOTER -->
-  <footer id="footer" aria-label="Stopka">
-    <!-- TODO: Footer with contact, nav links, demo info -->
-  </footer>
+  <Footer />
 
   <!-- STICKY CTA (mobile only) -->
   <!-- TODO: Sticky mobile CTA bar -->
 
-  <!-- BOOKING MODAL -->
-  <!-- TODO: Multi-step booking form modal (React island) -->
+  <!-- BOOKING MODAL (React island) -->
+  <BookingModal client:idle />
+
 </BaseLayout>

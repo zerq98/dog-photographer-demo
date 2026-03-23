@@ -1,0 +1,82 @@
+---
+import { Image } from 'astro:assets'
+
+import dovaImage from '@/assets/images/dova.png'
+import bramImage from '@/assets/images/bram-azink-Kx5KBaAnYpo-unsplash.jpg'
+import lukasImage from '@/assets/images/lukas-vanatko-PeMvCCQff5w-unsplash.jpg'
+import nataliImage from '@/assets/images/natali-84l9TQCPTqs-unsplash.jpg'
+import oleksandrImage from '@/assets/images/oleksandr-horbach-0fHcsiym9yA-unsplash.jpg'
+import patrickImage from '@/assets/images/patrick-schatz--0-H6Dyc1Tg-unsplash.jpg'
+
+const portfolioImages = [
+  {
+    src: dovaImage,
+    alt: 'Dova, husky, biegnie po trawie podczas sesji o zachodzie.',
+    className: 'col-span-2 md:col-span-2 aspect-[4/3] md:aspect-[16/10]',
+    sizes: '(min-width: 1024px) 66vw, 100vw',
+  },
+  {
+    src: bramImage,
+    alt: 'Pies w ruchu sfotografowany w ciepłym, naturalnym świetle.',
+    className: 'aspect-[4/5]',
+    sizes: '(min-width: 1024px) 22vw, 48vw',
+  },
+  {
+    src: lukasImage,
+    alt: 'Portret psa z bliska, spokojne tło i miękkie światło.',
+    className: 'aspect-square',
+    sizes: '(min-width: 1024px) 22vw, 48vw',
+  },
+  {
+    src: nataliImage,
+    alt: 'Pies na spacerze, uchwycony naturalnie bez pozowania.',
+    className: 'aspect-[5/4]',
+    sizes: '(min-width: 1024px) 22vw, 48vw',
+  },
+  {
+    src: oleksandrImage,
+    alt: 'Czarny pies biegnący po łące w dynamicznym kadrze.',
+    className: 'aspect-[4/5]',
+    sizes: '(min-width: 1024px) 22vw, 48vw',
+  },
+  {
+    src: patrickImage,
+    alt: 'Pies odpoczywający w plenerze, naturalna kolorystyka i światło.',
+    className: 'aspect-square md:col-start-2 -translate-y-15 md:-translate-y-25 lg:-translate-y-40',
+    sizes: '(min-width: 1024px) 22vw, 48vw',
+  },
+] as const
+---
+
+<section id="portfolio" class="scroll-reveal py-16 md:py-24" aria-labelledby="portfolio-heading">
+  <div class="mx-auto max-w-[var(--max-width)] px-6 md:px-8">
+    <div class="mx-auto mb-8 max-w-2xl text-center md:mb-12">
+      <h2 id="portfolio-heading" class="mb-4 font-heading text-[30px] leading-[1.15] text-text-primary md:text-[42px]">
+        Portfolio
+      </h2>
+      <p class="text-[15px] leading-[1.6] text-text-muted md:text-base">
+        Kilka kadrów z sesji w naturalnym rytmie spaceru i zabawy.
+      </p>
+    </div>
+
+    <ul class="mx-auto grid max-w-[1140px] grid-cols-2 gap-2.5 md:grid-cols-3 md:gap-4" role="list">
+      {portfolioImages.map((image) => (
+        <li
+          class:list={[
+            'group overflow-hidden rounded-[18px] border border-[rgba(28,26,24,0.12)] bg-surface shadow-[var(--shadow-soft)] transition-all duration-300 ease-out hover:shadow-[var(--shadow-medium)]',
+            image.className,
+          ]}
+        >
+          <Image
+            src={image.src}
+            alt={image.alt}
+            widths={[400, 700, 1000, 1400]}
+            sizes={image.sizes}
+            loading="lazy"
+            class="h-full w-full object-cover transition-transform duration-300 ease-out group-hover:scale-[1.02]"
+          />
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

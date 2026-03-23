@@ -1,0 +1,25 @@
+---
+import { siteConfig } from '@/data/site'
+import BookingTrigger from '@/components/BookingTrigger'
+
+const { finalCta } = siteConfig
+---
+
+<section
+  id="final-cta"
+  class="scroll-reveal bg-surface py-16 md:py-[120px]"
+  aria-label="Zarezerwuj sesję"
+>
+  <div class="mx-auto max-w-[var(--max-width)] px-6 text-center md:px-8">
+    <h2 class="mb-4 font-heading text-[28px] leading-[1.15] text-text-primary md:text-[40px]">
+      {finalCta.headline}
+    </h2>
+    <p class="mb-8 text-[15px] leading-[1.6] text-text-muted md:text-base">
+      {finalCta.subtext}
+    </p>
+    <BookingTrigger
+      client:visible
+      label={finalCta.cta}
+    />
+  </div>
+</section>

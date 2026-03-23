@@ -33,7 +33,7 @@ export const packages: Package[] = [
     photos: 10,
     features: [
       '10 profesjonalnie obrobionych zdjęć',
-      'Plener lub dom — do wyboru',
+      'Plener lub dom - do wyboru',
       'Galeria online do pobrania',
       'Konsultacja przed sesją',
     ],

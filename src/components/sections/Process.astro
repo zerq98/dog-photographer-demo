@@ -1,0 +1,46 @@
+---
+import { processSteps } from '@/data/process'
+---
+
+<section id="process" class="scroll-reveal py-16 md:py-24" aria-labelledby="process-heading">
+  <div class="mx-auto max-w-[var(--max-width)] px-6 md:px-8">
+    <div class="mx-auto mb-10 max-w-2xl text-center md:mb-14">
+      <h2 id="process-heading" class="mb-4 font-heading text-[30px] leading-[1.15] text-text-primary md:text-[42px]">
+        Jak wygląda sesja
+      </h2>
+      <p class="text-[15px] leading-[1.6] text-text-muted md:text-base">
+        Trzy proste kroki, bez stresu dla Ciebie i Twojego psa.
+      </p>
+    </div>
+
+    <div class="relative mx-auto max-w-3xl md:max-w-none">
+      <ol class="space-y-10 md:grid md:grid-cols-3 md:gap-8 md:space-y-0">
+        {processSteps.map((step, index) => (
+          <li class="relative pl-16 md:pl-0 md:text-center">
+            <p class="absolute left-0 top-0 font-heading text-[52px] leading-none text-brand-accent md:static md:mx-auto md:mb-4 md:text-[64px]">
+              {step.number}
+            </p>
+            {index < processSteps.length - 1 && (
+              <>
+                <span
+                  aria-hidden="true"
+                  class="absolute left-[1.6rem] top-[3.6rem] h-[calc(100%+1.8rem)] border-l border-dashed border-brand-accent/35 md:hidden"
+                />
+                <span
+                  aria-hidden="true"
+                  class="absolute top-[2.4rem] left-[60%] hidden w-[88%] border-t border-dashed border-brand-accent/35 md:block"
+                />
+              </>
+            )}
+            <h3 class="mb-2 text-[24px] leading-[1.2] text-text-primary md:text-[26px]">
+              {step.title}
+            </h3>
+            <p class="text-[15px] leading-[1.6] text-text-muted md:text-base">
+              {step.description}
+            </p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </div>
+</section>

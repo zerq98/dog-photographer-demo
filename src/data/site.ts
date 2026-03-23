@@ -1,12 +1,12 @@
 export const siteConfig = {
   name: 'Adrian Lis',
-  tagline: 'Psi Moments',
+  tagline: 'Dog Moments',
   location: 'Warszawa i okolice',
   email: 'kontakt@adrianlis.demo',
   phone: '+48 123 456 789',
   instagram: 'https://instagram.com/adrianlis.demo',
   author: {
-    name: 'Michał Trybuła',
+    name: 'Mateusz Trybuła',
     website: 'https://mtrybula.com',
   },
   microProof: {

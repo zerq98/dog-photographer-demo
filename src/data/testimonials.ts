@@ -12,7 +12,7 @@ export const testimonials: Testimonial[] = [
     name: 'Kasia',
     dogName: 'Mango',
     quote:
-      'Mango jest szalony na spacerach, a Adrian uchwycił go idealnie — w ruchu, szczęśliwego. Zdjęcia są naturalne i pełne emocji.',
+      'Mango jest szalony na spacerach, a Adrian uchwycił go idealnie - w ruchu, szczęśliwego. Zdjęcia są naturalne i pełne emocji.',
     rating: 5,
   },
   {

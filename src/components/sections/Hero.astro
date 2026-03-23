@@ -1,0 +1,70 @@
+---
+import { Image } from 'astro:assets'
+import { siteConfig } from '@/data/site'
+import BookingTrigger from '@/components/BookingTrigger'
+import heroImage from '@/assets/images/hero.jpg'
+
+const { hero, microProof } = siteConfig
+---
+
+<section id="hero" class="relative h-screen min-h-[600px] w-full overflow-hidden" aria-label="Hero">
+  {/* Hero Image - LCP element: eager + fetchpriority */}
+  <div class="absolute inset-0">
+    <Image
+      src={heroImage}
+      alt=""
+      widths={[400, 800, 1200, 1920]}
+      sizes="100vw"
+      loading="eager"
+      fetchpriority="high"
+      class="h-full w-full object-cover object-[50%_center] md:object-center"
+    />
+  </div>
+
+  {/* Gradient Overlay
+      Mobile: bottom-up (text sits in solid zone at bottom)
+      Desktop: left-to-right (text on left, dog on right) + subtle bottom fade */}
+  <div
+    class="absolute inset-0
+      bg-gradient-to-t from-bg via-bg/60 to-transparent
+      md:bg-[linear-gradient(to_right,rgba(243,236,228,0.85)_0%,transparent_62%)]"
+  />
+  <div class="absolute inset-0 bg-gradient-to-t from-bg via-transparent to-transparent opacity-60" />
+
+  {/* Content */}
+  <div class="relative flex h-full items-end md:items-center">
+    <div class="mx-auto w-full max-w-[var(--max-width)] px-6 pb-16 md:px-8 md:pb-0">
+      <div class="max-w-[520px]">
+        {/* Headline */}
+        <h1 class="mb-4 font-heading text-[32px] leading-[1.12] text-text-primary md:text-[clamp(38px,4vw,52px)]">
+          {hero.headline}
+        </h1>
+
+        {/* Subheadline */}
+        <p class="mb-8 text-[15px] leading-[1.6] text-text-muted md:mb-5 md:text-base">
+          {hero.subheadline}
+        </p>
+
+        {/* CTA Group */}
+        <div class="mb-6 flex flex-col gap-3 md:mb-4 md:flex-row md:gap-4">
+          <BookingTrigger
+            client:idle
+            label={hero.ctaPrimary}
+            className="w-full md:w-auto"
+          />
+          <a
+            href="#portfolio"
+            class="w-full rounded-full border-[1.5px] border-[rgba(28,26,24,0.3)] bg-transparent px-8 py-4 text-center text-[15px] font-medium text-text-primary transition-all duration-200 ease-out hover:border-[rgba(28,26,24,0.5)] hover:bg-[rgba(28,26,24,0.02)] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-accent md:w-auto"
+          >
+            {hero.ctaSecondary}
+          </a>
+        </div>
+
+        {/* Micro Social Proof */}
+        <p class="text-center text-[13px] text-text-muted md:text-left md:text-sm">
+          {microProof.sessions} sesji · {microProof.rating} {microProof.ratingSource} · {microProof.location}
+        </p>
+      </div>
+    </div>
+  </div>
+</section>

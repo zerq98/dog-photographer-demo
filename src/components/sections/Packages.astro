@@ -1,0 +1,70 @@
+---
+import BookingTrigger from '@/components/BookingTrigger'
+import { packages } from '@/data/packages'
+---
+
+<section id="packages" class="scroll-reveal py-16 md:py-24" aria-labelledby="packages-heading">
+  <div class="mx-auto max-w-[var(--max-width)] px-6 md:px-8">
+    <div class="mx-auto mb-8 max-w-2xl text-center md:mb-12">
+      <h2 id="packages-heading" class="mb-4 font-heading text-[30px] leading-[1.15] text-text-primary md:text-[42px]">
+        Pakiety
+      </h2>
+      <p class="text-[15px] leading-[1.6] text-text-muted md:text-base">
+        Wybierz opcję dopasowaną do Waszego tempa. Każdy pakiet zawiera naturalną sesję i gotowe zdjęcia w galerii online.
+      </p>
+    </div>
+
+    <div class="grid gap-5 md:grid-cols-3 md:items-stretch">
+      {packages.map((pkg) => (
+        <article
+          class:list={[
+            'group relative flex h-full flex-col rounded-[22px] border bg-surface px-6 py-7 text-center transition-all duration-200 ease-out hover:-translate-y-1 hover:shadow-[var(--shadow-soft)]',
+            pkg.featured
+              ? 'border-brand-accent/60 shadow-[var(--shadow-medium)] md:-translate-y-2'
+              : 'border-[rgba(28,26,24,0.14)]',
+          ]}
+          aria-label={`Pakiet ${pkg.name}`}
+        >
+          {pkg.featured && (
+            <p class="absolute top-4 left-1/2 -translate-x-1/2 rounded-full bg-brand-accent px-3 py-1 text-[11px] font-semibold tracking-wide text-white">
+              Najpopularniejszy
+            </p>
+          )}
+
+          <div class={pkg.featured ? 'pt-8' : ''}>
+            <h3 class="font-heading text-[26px] leading-[1.15] text-text-primary">
+              {pkg.name}
+            </h3>
+
+            <p class="mt-4 font-heading text-[42px] leading-none text-text-primary">
+              {pkg.price}
+              <span class="ml-1 text-[20px] text-text-muted">{pkg.currency}</span>
+            </p>
+
+            <p class="mt-3 text-[14px] text-text-muted">
+              {pkg.duration} · {pkg.photos} zdjęć
+            </p>
+          </div>
+
+          <ul class="mt-6 space-y-2 text-[15px] leading-[1.55] text-text-muted">
+            {pkg.features.map((feature) => (
+              <li>{feature}</li>
+            ))}
+          </ul>
+
+          <div class="mt-8">
+            <BookingTrigger
+              client:visible
+              packageId={pkg.id}
+              label="Umów sesję"
+              variant={pkg.featured ? 'primary' : 'secondary'}
+              className={pkg.featured
+                ? 'w-full'
+                : 'w-full border-brand-accent/70 text-brand-accent hover:border-brand-accent hover:bg-brand-accent/8'}
+            />
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

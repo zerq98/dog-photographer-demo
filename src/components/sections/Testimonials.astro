@@ -1,0 +1,42 @@
+---
+import { testimonials } from '@/data/testimonials'
+---
+
+<section id="testimonials" class="scroll-reveal bg-white py-16 md:py-24" aria-labelledby="testimonials-heading">
+  <div class="mx-auto max-w-[var(--max-width)] px-6 md:px-8">
+    <div class="mx-auto mb-8 max-w-2xl text-center md:mb-12">
+      <h2 id="testimonials-heading" class="mb-4 font-heading text-[30px] leading-[1.15] text-text-primary md:text-[42px]">
+        Co mówią klienci
+      </h2>
+      <p class="text-[15px] leading-[1.6] text-text-muted md:text-base">
+        Opinie opiekunów, którzy chcieli naturalnych zdjęć bez stresu i pozowania.
+      </p>
+    </div>
+
+    <div class="grid gap-5 md:grid-cols-3 md:items-start md:gap-6">
+      {testimonials.map((testimonial) => (
+        <article
+          class:list={[
+            'rounded-[20px] border border-[rgba(28,26,24,0.12)] bg-background px-6 py-6 shadow-[var(--shadow-soft)]',
+          ]}
+          aria-label={`Opinia od ${testimonial.name}`}
+        >
+          <p class="mb-4 flex items-center gap-1 text-brand-accent" aria-label={`${testimonial.rating} na 5 gwiazdek`}>
+            {Array.from({ length: testimonial.rating }).map(() => (
+              <span aria-hidden="true">★</span>
+            ))}
+          </p>
+
+          <blockquote class="mb-5 text-[15px] leading-[1.65] text-text-primary">
+            “{testimonial.quote}”
+          </blockquote>
+
+          <p class="text-[14px] leading-[1.5] text-text-muted">
+            <span class="font-semibold text-text-primary">{testimonial.name}</span>
+            {' '}i {testimonial.dogName}
+          </p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

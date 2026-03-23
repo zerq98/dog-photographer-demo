@@ -1,0 +1,173 @@
+---
+import { navLinks } from '@/data/navigation'
+import { siteConfig } from '@/data/site'
+---
+
+<header
+  id="main-nav"
+  class="fixed top-0 left-0 right-0 z-[100] bg-transparent transition-all duration-300"
+  data-nav
+>
+  <div class="mx-auto flex h-[60px] max-w-[var(--max-width)] items-center justify-between px-6 md:h-[72px] md:px-12">
+    {/* Logo */}
+    <a
+      href="#hero"
+      class="font-heading text-xl text-text-primary transition-all duration-300 md:text-2xl"
+      data-nav-logo
+    >
+      {siteConfig.name}
+    </a>
+
+    {/* Desktop nav links */}
+    <div class="hidden items-center gap-8 md:flex">
+      {navLinks.map((link) => (
+        <a
+          href={link.href}
+          class="text-[15px] text-text-muted transition-all duration-200 hover:text-text-primary"
+          data-nav-link
+        >
+          {link.label}
+        </a>
+      ))}
+      <button
+        type="button"
+        data-booking-trigger
+        class="rounded-full bg-brand-accent px-6 py-3 text-white transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg"
+      >
+        {siteConfig.hero.ctaPrimary}
+      </button>
+    </div>
+
+    {/* Mobile hamburger */}
+    <button
+      type="button"
+      class="p-2 text-text-primary transition-all duration-300 md:hidden"
+      data-hamburger
+      aria-expanded="false"
+      aria-controls="mobile-menu"
+      aria-label="Menu nawigacji"
+    >
+      {/* Menu icon (visible when closed) */}
+      <svg data-icon-menu class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+      </svg>
+      {/* X icon (visible when open) */}
+      <svg data-icon-close class="hidden h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+      </svg>
+    </button>
+  </div>
+</header>
+
+{/* Mobile overlay menu */}
+<div
+  id="mobile-menu"
+  class="pointer-events-none fixed inset-0 z-[90] opacity-0 transition-opacity duration-200 ease-out md:hidden"
+  aria-hidden="true"
+  data-mobile-menu
+>
+  <div
+    class="flex min-h-screen translate-y-[-12px] flex-col items-center bg-surface px-6 pt-24 transition-transform duration-200 ease-out"
+    data-mobile-panel
+  >
+    {navLinks.map((link) => (
+      <a
+        href={link.href}
+        class="py-4 font-heading text-3xl text-text-primary transition-colors duration-200 hover:text-brand-accent"
+        data-mobile-link
+      >
+        {link.label}
+      </a>
+    ))}
+    <button
+      type="button"
+      data-booking-trigger
+      class="mt-8 w-full max-w-xs rounded-full bg-brand-accent px-8 py-4 text-lg text-white transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg"
+    >
+      {siteConfig.hero.ctaPrimary}
+    </button>
+  </div>
+</div>
+
+<script is:inline>
+  (function() {
+    var nav = document.querySelector('[data-nav]');
+    var hamburger = document.querySelector('[data-hamburger]');
+    var mobileMenu = document.querySelector('[data-mobile-menu]');
+    var mobileLinks = document.querySelectorAll('[data-mobile-link]');
+    var iconMenu = document.querySelector('[data-icon-menu]');
+    var iconClose = document.querySelector('[data-icon-close]');
+
+    var panel = document.querySelector('[data-mobile-panel]');
+    var isOpen = false;
+
+    function handleScroll() {
+      var scrolled = window.scrollY > 60;
+      if (scrolled) {
+        nav.classList.add('nav-scrolled');
+        nav.classList.remove('nav-transparent');
+      } else if (!isOpen) {
+        nav.classList.remove('nav-scrolled');
+        nav.classList.add('nav-transparent');
+      }
+    }
+
+    function openMenu() {
+      isOpen = true;
+      hamburger.setAttribute('aria-expanded', 'true');
+      mobileMenu.setAttribute('aria-hidden', 'false');
+      mobileMenu.classList.remove('pointer-events-none', 'opacity-0');
+      mobileMenu.classList.add('opacity-100');
+      panel.classList.remove('translate-y-[-12px]');
+      panel.classList.add('translate-y-0');
+      document.body.style.overflow = 'hidden';
+      iconMenu.classList.add('hidden');
+      iconClose.classList.remove('hidden');
+      nav.classList.remove('nav-transparent');
+      nav.classList.add('nav-scrolled');
+    }
+
+    function closeMenu() {
+      isOpen = false;
+      hamburger.setAttribute('aria-expanded', 'false');
+      mobileMenu.setAttribute('aria-hidden', 'true');
+      mobileMenu.classList.add('pointer-events-none', 'opacity-0');
+      mobileMenu.classList.remove('opacity-100');
+      panel.classList.add('translate-y-[-12px]');
+      panel.classList.remove('translate-y-0');
+      document.body.style.overflow = '';
+      iconMenu.classList.remove('hidden');
+      iconClose.classList.add('hidden');
+      handleScroll();
+    }
+
+    hamburger.addEventListener('click', function() {
+      isOpen ? closeMenu() : openMenu();
+    });
+
+    mobileLinks.forEach(function(link) {
+      link.addEventListener('click', function() { closeMenu(); });
+    });
+
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape' && isOpen) closeMenu();
+    });
+
+    nav.classList.add('nav-transparent');
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    handleScroll();
+  })();
+</script>
+
+<style is:global>
+  .nav-transparent {
+    background: transparent;
+    backdrop-filter: none;
+    box-shadow: none;
+  }
+  .nav-scrolled {
+    background: rgba(255,253,249,0.85);
+    backdrop-filter: blur(16px);
+    box-shadow: 0 1px 0 rgba(28,26,24,0.06);
+  }
+</style>

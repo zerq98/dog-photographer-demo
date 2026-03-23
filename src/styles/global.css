@@ -15,7 +15,7 @@
     --color-bg: #F3ECE4;
     --color-surface: #FFFDF9;
     --color-text-primary: #1C1A18;
-    --color-text-muted: #685C52;
+    --color-text-muted: #5F544D;
     --color-brand-accent: #8C5E3C;
     --color-footer-bg: #1C1A18;
 
@@ -24,7 +24,7 @@
     --shadow-medium: 0 24px 60px rgba(0,0,0,0.14);
 
     /* Layout */
-    --max-width: 1140px;
+    --max-width: 1440px;
 
     /* shadcn overrides */
     --color-background: var(--background);
@@ -125,4 +125,134 @@
 .no-js .scroll-reveal {
     opacity: 1;
     transform: none;
+}
+
+/* ===== Booking Modal Animations ===== */
+
+/* Overlay */
+.booking-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 90;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.6);
+    animation: overlay-in 300ms ease-out forwards;
+}
+
+@media (min-width: 768px) {
+    .booking-overlay {
+        align-items: center;
+        backdrop-filter: blur(4px);
+    }
+}
+
+.booking-overlay--closing {
+    animation: overlay-out 300ms ease-in forwards;
+}
+
+@keyframes overlay-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes overlay-out {
+    from { opacity: 1; }
+    to { opacity: 0; }
+}
+
+/* Modal panel */
+.booking-modal {
+    position: relative;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    background: #FFFDF9;
+    border-radius: 24px 24px 0 0;
+    box-shadow: 0 -10px 60px rgba(0, 0, 0, 0.15);
+    animation: modal-slide-up 300ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (min-width: 768px) {
+    .booking-modal {
+        max-width: 520px;
+        border-radius: 24px;
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.2);
+        animation: modal-scale-in 300ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+}
+
+.booking-modal--closing {
+    animation: modal-slide-down 300ms ease-in forwards;
+}
+
+@media (min-width: 768px) {
+    .booking-modal--closing {
+        animation: modal-scale-out 300ms ease-in forwards;
+    }
+}
+
+@keyframes modal-slide-up {
+    from { transform: translateY(100%); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes modal-slide-down {
+    from { transform: translateY(0); opacity: 1; }
+    to { transform: translateY(100%); opacity: 0; }
+}
+
+@keyframes modal-scale-in {
+    from { transform: scale(0.95); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+@keyframes modal-scale-out {
+    from { transform: scale(1); opacity: 1; }
+    to { transform: scale(0.95); opacity: 0; }
+}
+
+/* Step transitions */
+.booking-step {
+    transition: opacity 200ms ease, transform 200ms ease;
+}
+
+.booking-step--enter {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.booking-step--exit-left {
+    opacity: 0;
+    transform: translateX(-20px);
+}
+
+.booking-step--exit-right {
+    opacity: 0;
+    transform: translateX(20px);
+}
+
+/* Success state */
+.booking-success {
+    animation: success-fade-in 400ms ease-out forwards;
+}
+
+.booking-success__icon {
+    animation: success-icon-pop 500ms cubic-bezier(0.16, 1, 0.3, 1) 200ms both;
+}
+
+@keyframes success-fade-in {
+    from { opacity: 0; transform: scale(0.95); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes success-icon-pop {
+    from { transform: scale(0); }
+    to { transform: scale(1); }
+}
+
+/* Success checkmark */
+@keyframes draw-check {
+    to { stroke-dashoffset: 0; }
 }
