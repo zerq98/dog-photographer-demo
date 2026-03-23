@@ -31,9 +31,7 @@ Desktop.ini
 
 # IDEs
 .idea/
-.vscode/*
-!.vscode/extensions.json
-!.vscode/launch.json
+.vscode/
 *.swp
 *.swo
 *.sublime-workspace
