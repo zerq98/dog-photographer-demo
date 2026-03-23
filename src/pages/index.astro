@@ -1,0 +1,67 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro'
+import { testimonials } from '../data/testimonials'
+import { faqItems } from '../data/faq'
+import { packages } from '../data/packages'
+import { processSteps } from '../data/process'
+---
+
+<BaseLayout>
+  <!-- NAV -->
+  <nav id="main-nav" aria-label="Nawigacja główna">
+    <!-- TODO: Implement sticky nav with hamburger (mobile) / inline links (desktop) -->
+  </nav>
+
+  <main id="main-content">
+    <!-- HERO -->
+    <section id="hero" aria-label="Hero">
+      <!-- TODO: Hero section with headline, subheadline, CTAs, hero image -->
+    </section>
+
+    <!-- PORTFOLIO -->
+    <section id="portfolio" class="scroll-reveal" aria-labelledby="portfolio-heading">
+      <h2 id="portfolio-heading">Portfolio</h2>
+      <!-- TODO: Masonry-lite gallery grid -->
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section id="testimonials" class="scroll-reveal" aria-labelledby="testimonials-heading">
+      <h2 id="testimonials-heading">Co mówią klienci</h2>
+      <!-- TODO: Testimonial cards -->
+    </section>
+
+    <!-- PROCESS -->
+    <section id="process" class="scroll-reveal" aria-labelledby="process-heading">
+      <h2 id="process-heading">Jak wygląda sesja</h2>
+      <!-- TODO: 3-step process -->
+    </section>
+
+    <!-- PACKAGES -->
+    <section id="packages" class="scroll-reveal" aria-labelledby="packages-heading">
+      <h2 id="packages-heading">Pakiety</h2>
+      <!-- TODO: 3 pricing cards -->
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="scroll-reveal" aria-labelledby="faq-heading">
+      <h2 id="faq-heading">Najczęstsze pytania</h2>
+      <!-- TODO: Accordion (shadcn) -->
+    </section>
+
+    <!-- FINAL CTA -->
+    <section id="final-cta" class="scroll-reveal" aria-label="Zarezerwuj sesję">
+      <!-- TODO: Final CTA section -->
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer id="footer" aria-label="Stopka">
+    <!-- TODO: Footer with contact, nav links, demo info -->
+  </footer>
+
+  <!-- STICKY CTA (mobile only) -->
+  <!-- TODO: Sticky mobile CTA bar -->
+
+  <!-- BOOKING MODAL -->
+  <!-- TODO: Multi-step booking form modal (React island) -->
+</BaseLayout>

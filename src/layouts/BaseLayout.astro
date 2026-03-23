@@ -1,0 +1,81 @@
+---
+import '../styles/global.css'
+
+interface Props {
+  title?: string
+  description?: string
+  ogImage?: string
+  lang?: string
+}
+
+const {
+  title = 'Adrian Lis — Fotografia psów | Warszawa',
+  description = 'Naturalna fotografia psów w Warszawie. Bez pozowania, bez stresu. Umów sesję dla swojego psa.',
+  ogImage = '/og-image.jpg',
+  lang = 'pl',
+} = Astro.props
+---
+
+<!doctype html>
+<html lang={lang} class="no-js">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" />
+
+    <!-- SEO -->
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="generator" content={Astro.generator} />
+
+    <!-- Open Graph -->
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pl_PL" />
+
+    <!-- Fonts: Fraunces (heading) + Manrope (body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Manrope:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Remove no-js class when JS is available -->
+    <script is:inline>
+      document.documentElement.classList.remove('no-js')
+    </script>
+  </head>
+  <body>
+    <!-- Skip link (accessibility) -->
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[200] focus:rounded-md focus:bg-brand-accent focus:px-4 focus:py-2 focus:text-white"
+    >
+      Przejdź do treści
+    </a>
+
+    <slot />
+
+    <!-- Scroll reveal observer -->
+    <script is:inline>
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('visible')
+                observer.unobserve(entry.target)
+              }
+            })
+          },
+          { threshold: 0.1 }
+        )
+        document.querySelectorAll('.scroll-reveal').forEach((el) => observer.observe(el))
+      }
+    </script>
+  </body>
+</html>
