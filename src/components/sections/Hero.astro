@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets'
 import { siteConfig } from '@/data/site'
 import BookingTrigger from '@/components/BookingTrigger'
+import { buttonVariants } from '@/components/ui/button'
 import heroImage from '@/assets/images/hero.jpg'
 
 const { hero, microProof } = siteConfig
@@ -54,7 +55,7 @@ const { hero, microProof } = siteConfig
           />
           <a
             href="#portfolio"
-            class="w-full rounded-full border-[1.5px] border-[rgba(28,26,24,0.3)] bg-transparent px-8 py-4 text-center text-[15px] font-medium text-text-primary transition-all duration-200 ease-out hover:border-[rgba(28,26,24,0.5)] hover:bg-[rgba(28,26,24,0.02)] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-accent md:w-auto"
+            class={`${buttonVariants({ variant: 'cta-outline', size: 'cta' })} w-full text-center md:w-auto`}
           >
             {hero.ctaSecondary}
           </a>

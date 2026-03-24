@@ -1,6 +1,7 @@
 ---
 import { navLinks } from '@/data/navigation'
 import { siteConfig } from '@/data/site'
+import { buttonVariants } from '@/components/ui/button'
 ---
 
 <header
@@ -32,7 +33,7 @@ import { siteConfig } from '@/data/site'
       <button
         type="button"
         data-booking-trigger
-        class="rounded-full bg-brand-accent px-6 py-3 text-white transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg"
+        class={buttonVariants({ variant: 'cta', size: 'cta-sm' })}
       >
         {siteConfig.hero.ctaPrimary}
       </button>
@@ -82,19 +83,22 @@ import { siteConfig } from '@/data/site'
     <button
       type="button"
       data-booking-trigger
-      class="mt-8 w-full max-w-xs rounded-full bg-brand-accent px-8 py-4 text-lg text-white transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg"
+      class={`${buttonVariants({ variant: 'cta', size: 'cta-mobile' })} mt-8 max-w-xs`}
     >
       {siteConfig.hero.ctaPrimary}
     </button>
   </div>
 </div>
 
-<script is:inline>
+<script>
+  import { openBooking } from '@/stores/booking'
+
   (function() {
     var nav = document.querySelector('[data-nav]');
     var hamburger = document.querySelector('[data-hamburger]');
     var mobileMenu = document.querySelector('[data-mobile-menu]');
     var mobileLinks = document.querySelectorAll('[data-mobile-link]');
+    var bookingTriggers = document.querySelectorAll('[data-booking-trigger]');
     var iconMenu = document.querySelector('[data-icon-menu]');
     var iconClose = document.querySelector('[data-icon-close]');
 
@@ -147,6 +151,13 @@ import { siteConfig } from '@/data/site'
 
     mobileLinks.forEach(function(link) {
       link.addEventListener('click', function() { closeMenu(); });
+    });
+
+    bookingTriggers.forEach(function(trigger) {
+      trigger.addEventListener('click', function() {
+        openBooking();
+        if (isOpen) closeMenu();
+      });
     });
 
     document.addEventListener('keydown', function(e) {

@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css'
+import CookieBanner from '../components/CookieBanner.astro'
 
 interface Props {
   title?: string
@@ -59,6 +60,9 @@ const {
     </a>
 
     <slot />
+
+    <!-- Cookie banner -->
+    <CookieBanner />
 
     <!-- Scroll reveal observer -->
     <script is:inline>

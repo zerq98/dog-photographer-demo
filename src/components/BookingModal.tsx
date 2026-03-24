@@ -4,6 +4,7 @@ import { useState, useEffect, useRef, useCallback } from "react"
 import { useStore } from "@nanostores/react"
 import { X, Check } from "lucide-react"
 import { $booking, closeBooking } from "@/stores/booking"
+import { Button, buttonVariants } from "@/components/ui/button"
 import { packages } from "@/data/packages"
 import {
   generateAvailableDates,
@@ -154,13 +155,15 @@ export default function BookingModal() {
         aria-labelledby="modal-title"
       >
         {/* Close Button */}
-        <button
+        <Button
           onClick={handleClose}
-          className="absolute right-4 top-4 z-10 rounded-full p-2 transition-colors hover:bg-[#F3ECE4]"
+          variant="ghost"
+          size="icon"
+          className="absolute right-4 top-4 z-10 rounded-full"
           aria-label="Zamknij formularz"
         >
           <X size={24} className="text-[#1C1A18]" />
-        </button>
+        </Button>
 
         {/* Content */}
         <div className="overflow-y-auto p-6 pb-24 md:p-8 md:pb-24">
@@ -389,14 +392,16 @@ export default function BookingModal() {
                 {/* Navigation Buttons */}
                 <div className="mt-8 flex gap-3">
                   {step > 1 && (
-                    <button
+                    <Button
                       onClick={handleBack}
-                      className="flex-1 rounded-full border-2 border-[#8C5E3C] py-3 font-medium text-[#8C5E3C] transition-all hover:bg-[#8C5E3C] hover:text-white"
+                      variant="cta-accent-outline"
+                      size="cta-sm"
+                      className="flex-1"
                     >
                       Wstecz
-                    </button>
+                    </Button>
                   )}
-                  <button
+                  <Button
                     onClick={() => {
                       if (step === 3) {
                         handleSubmit()
@@ -409,10 +414,12 @@ export default function BookingModal() {
                       (step === 2 && !canProceedStep2) ||
                       (step === 3 && (!canSubmit || isSubmitting))
                     }
-                    className="flex-1 rounded-full bg-[#8C5E3C] py-3 font-medium text-white transition-all hover:-translate-y-0.5 hover:shadow-lg disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:translate-y-0"
+                    variant="cta"
+                    size="cta-sm"
+                    className="flex-1"
                   >
                     {step === 3 ? (isSubmitting ? "Wysyłanie..." : "Wyślij") : "Dalej"}
-                  </button>
+                  </Button>
                 </div>
               </>
             ) : (
@@ -425,12 +432,13 @@ export default function BookingModal() {
                 <p className="mb-8 text-[15px] leading-[1.6] text-[#7A6F66]">
                   Wkrótce się z Tobą skontaktuję, aby potwierdzić szczegóły sesji.
                 </p>
-                <button
+                <Button
                   onClick={handleClose}
-                  className="rounded-full bg-[#8C5E3C] px-8 py-3 font-medium text-white transition-all hover:-translate-y-0.5 hover:shadow-lg"
+                  variant="cta"
+                  size="cta-sm"
                 >
                   Zamknij
-                </button>
+                </Button>
               </div>
             )}
           </div>

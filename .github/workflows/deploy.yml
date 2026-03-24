@@ -1,0 +1,91 @@
+name: Deploy to VPS
+
+on:
+  push:
+    branches: ["main"]
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    env:
+      IMAGE_NAME: dog-photographer
+      IMAGE_TAG: latest
+      TAR_NAME: dog-photographer.tar
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build Docker image
+        run: docker build -t "${IMAGE_NAME}:${IMAGE_TAG}" .
+
+      - name: Save Docker image to tar
+        run: |
+          docker save "${IMAGE_NAME}:${IMAGE_TAG}" -o "${TAR_NAME}"
+          ls -lh "${TAR_NAME}"
+
+      - name: Copy tar to VPS
+        uses: appleboy/scp-action@v1
+        with:
+          host: ${{ secrets.MIKRUS_HOST }}
+          username: ${{ secrets.MIKRUS_USER }}
+          key: ${{ secrets.MIKRUS_SSH_KEY }}
+          port: ${{ secrets.MIKRUS_PORT }}
+          source: "${{ env.TAR_NAME }}"
+          target: "${{ vars.DEPLOY_DIR }}/"
+          overwrite: true
+
+      - name: Load image and deploy
+        uses: appleboy/ssh-action@v1.0.3
+        env:
+          DEPLOY_DIR: ${{ vars.DEPLOY_DIR }}
+          TAR_NAME: ${{ env.TAR_NAME }}
+          IMAGE_NAME: ${{ env.IMAGE_NAME }}
+          IMAGE_TAG: ${{ env.IMAGE_TAG }}
+        with:
+          host: ${{ secrets.MIKRUS_HOST }}
+          username: ${{ secrets.MIKRUS_USER }}
+          key: ${{ secrets.MIKRUS_SSH_KEY }}
+          port: ${{ secrets.MIKRUS_PORT }}
+          envs: DEPLOY_DIR,TAR_NAME,IMAGE_NAME,IMAGE_TAG
+          script: |
+            set -euo pipefail
+            cd "$DEPLOY_DIR"
+
+            COMPOSE_FILE=""
+            for f in docker-compose.yml docker-compose.yaml compose.yml compose.yaml; do
+              if [ -f "$f" ]; then
+                COMPOSE_FILE="$f"
+                break
+              fi
+            done
+
+            if [ -z "$COMPOSE_FILE" ]; then
+              echo "ERROR: Nie znaleziono pliku compose w: $DEPLOY_DIR"
+              exit 1
+            fi
+
+            TAR_PATH="$DEPLOY_DIR/$TAR_NAME"
+
+            echo "==> Loading image"
+            docker load -i "$TAR_PATH"
+
+            echo "==> Removing tar"
+            rm -f "$TAR_PATH"
+
+            echo "==> Deploying"
+            docker compose -f "$COMPOSE_FILE" up -d --force-recreate --remove-orphans
+
+            echo "==> Pruning unused images"
+            docker image prune -f || true
+
+            echo "==> Running containers"
+            docker ps --format "table {{.Names}}\t{{.Image}}\t{{.Status}}"
+
+      - name: Cleanup runner
+        if: always()
+        run: |
+          rm -f "${TAR_NAME}"
+          docker rmi "${IMAGE_NAME}:${IMAGE_TAG}" || true
+          docker image prune -f || true

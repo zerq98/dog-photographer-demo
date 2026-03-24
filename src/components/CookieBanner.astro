@@ -1,0 +1,55 @@
+---
+// Cookie consent banner — technical cookies only
+// Spec: wireframe-ux-spec.md → Cookie banner
+// z-index: 40 (below sticky CTA 50, below nav 100)
+import { buttonVariants } from '@/components/ui/button'
+---
+
+<div
+  id="cookie-banner"
+  role="dialog"
+  aria-label="Informacja o plikach cookie"
+  class="fixed inset-x-0 bottom-0 z-40 translate-y-full transition-transform duration-300 ease-out"
+>
+  <div class="mx-auto max-w-[var(--max-width)] px-4 pb-4 md:px-8 md:pb-6">
+    <div
+      class="rounded-2xl border border-text-primary/10 bg-surface px-5 py-4 shadow-soft md:flex md:items-center md:justify-between md:gap-6 md:px-6 md:py-5"
+    >
+      <p class="mb-3 text-sm leading-relaxed text-text-muted md:mb-0">
+        Ta strona korzysta wyłącznie z <strong class="font-semibold text-text-primary"
+          >technicznych plików cookie</strong
+        >, niezbędnych do jej prawidłowego działania. Nie stosujemy cookies marketingowych ani
+        analitycznych.
+      </p>
+      <button
+        id="cookie-accept"
+        type="button"
+        class={`${buttonVariants({ variant: 'cta', size: 'cta-sm' })} w-full md:w-auto`}
+      >
+        Rozumiem
+      </button>
+    </div>
+  </div>
+</div>
+
+<script is:inline>
+  ;(function () {
+    if (localStorage.getItem('cookie-consent') === 'accepted') return
+
+    var banner = document.getElementById('cookie-banner')
+    var btn = document.getElementById('cookie-accept')
+    if (!banner || !btn) return
+
+    // Slide in after paint
+    requestAnimationFrame(function () {
+      banner.classList.remove('translate-y-full')
+      banner.classList.add('translate-y-0')
+    })
+
+    btn.addEventListener('click', function () {
+      localStorage.setItem('cookie-consent', 'accepted')
+      banner.classList.remove('translate-y-0')
+      banner.classList.add('translate-y-full')
+    })
+  })()
+</script>
