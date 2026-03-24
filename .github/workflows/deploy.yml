@@ -53,19 +53,6 @@ jobs:
             set -euo pipefail
             cd "$DEPLOY_DIR"
 
-            COMPOSE_FILE=""
-            for f in docker-compose.yml docker-compose.yaml compose.yml compose.yaml; do
-              if [ -f "$f" ]; then
-                COMPOSE_FILE="$f"
-                break
-              fi
-            done
-
-            if [ -z "$COMPOSE_FILE" ]; then
-              echo "ERROR: Nie znaleziono pliku compose w: $DEPLOY_DIR"
-              exit 1
-            fi
-
             TAR_PATH="$DEPLOY_DIR/$TAR_NAME"
 
             echo "==> Loading image"
@@ -75,7 +62,7 @@ jobs:
             rm -f "$TAR_PATH"
 
             echo "==> Deploying"
-            docker compose -f "$COMPOSE_FILE" up -d --force-recreate --remove-orphans
+            docker compose up -d --force-recreate --remove-orphans
 
             echo "==> Pruning unused images"
             docker image prune -f || true
