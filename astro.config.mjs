@@ -7,7 +7,7 @@ import sitemap from '@astrojs/sitemap';
 
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://dog-photographer.demo',
+  site: 'https://adrianlis.mtrybula.com',
   integrations: [react(), sitemap()],
 
   vite: {
