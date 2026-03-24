@@ -8,8 +8,8 @@
 
 @theme inline {
     /* Fonts */
-    --font-heading: 'Fraunces', serif;
-    --font-sans: 'Manrope', sans-serif;
+    --font-heading: 'Fraunces Variable', serif;
+    --font-sans: 'Manrope Variable', sans-serif;
 
     /* Project-specific colors */
     --color-bg: #F3ECE4;

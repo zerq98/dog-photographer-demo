@@ -1,5 +1,7 @@
 ---
 import '../styles/global.css'
+import '@fontsource-variable/fraunces'
+import '@fontsource-variable/manrope'
 import CookieBanner from '../components/CookieBanner.astro'
 
 interface Props {
@@ -37,13 +39,7 @@ const {
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="pl_PL" />
 
-    <!-- Fonts: Fraunces (heading) + Manrope (body) -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Manrope:wght@400;500;600&display=swap"
-      rel="stylesheet"
-    />
+    <!-- Fonts loaded via @fontsource (self-hosted) -->
 
     <!-- Remove no-js class when JS is available -->
     <script is:inline>
