@@ -38,9 +38,7 @@ Desktop.ini
 *.sublime-project
 
 # Docker
-Dockerfile
 docker-compose*.yml
-.dockerignore
 
 # OS generated
 *.tmp
