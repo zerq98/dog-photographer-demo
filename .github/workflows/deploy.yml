@@ -24,6 +24,7 @@ jobs:
       IMAGE_NAME: dog-photographer
       SOURCE_SHA: ${{ github.event.workflow_run.head_sha }}
       IMAGE_TAG: sha-${{ github.event.workflow_run.head_sha }}
+      LATEST_TAG: latest
       TAR_NAME: dog-photographer-sha-${{ github.event.workflow_run.head_sha }}.tar
 
     steps:
@@ -33,11 +34,15 @@ jobs:
           ref: ${{ env.SOURCE_SHA }}
 
       - name: Build Docker image
-        run: docker build -t "${IMAGE_NAME}:${IMAGE_TAG}" .
+        run: |
+          docker build \
+            -t "${IMAGE_NAME}:${IMAGE_TAG}" \
+            -t "${IMAGE_NAME}:${LATEST_TAG}" \
+            .
 
       - name: Save Docker image to tar
         run: |
-          docker save "${IMAGE_NAME}:${IMAGE_TAG}" -o "${TAR_NAME}"
+          docker save "${IMAGE_NAME}:${IMAGE_TAG}" "${IMAGE_NAME}:${LATEST_TAG}" -o "${TAR_NAME}"
           ls -lh "${TAR_NAME}"
 
       - name: Copy tar to VPS
@@ -58,12 +63,13 @@ jobs:
           TAR_NAME: ${{ env.TAR_NAME }}
           IMAGE_NAME: ${{ env.IMAGE_NAME }}
           IMAGE_TAG: ${{ env.IMAGE_TAG }}
+          LATEST_TAG: ${{ env.LATEST_TAG }}
         with:
           host: ${{ secrets.MIKRUS_HOST }}
           username: ${{ secrets.MIKRUS_USER }}
           key: ${{ secrets.MIKRUS_SSH_KEY }}
           port: ${{ secrets.MIKRUS_PORT }}
-          envs: DEPLOY_DIR,TAR_NAME,IMAGE_NAME,IMAGE_TAG
+          envs: DEPLOY_DIR,TAR_NAME,IMAGE_NAME,IMAGE_TAG,LATEST_TAG
           script: |
             set -euo pipefail
             cd "$DEPLOY_DIR"
@@ -72,6 +78,9 @@ jobs:
 
             echo "==> Loading image"
             docker load -i "$TAR_PATH"
+
+            echo "==> Tagging current build as latest"
+            docker tag "${IMAGE_NAME}:${IMAGE_TAG}" "${IMAGE_NAME}:${LATEST_TAG}"
 
             echo "==> Removing tar"
             rm -f "$TAR_PATH"
@@ -99,5 +108,5 @@ jobs:
         if: always()
         run: |
           rm -f "${TAR_NAME}"
-          docker rmi "${IMAGE_NAME}:${IMAGE_TAG}" || true
+          docker rmi "${IMAGE_NAME}:${IMAGE_TAG}" "${IMAGE_NAME}:${LATEST_TAG}" || true
           docker image prune -f || true
