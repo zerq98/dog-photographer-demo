@@ -1,21 +1,36 @@
 name: Deploy to VPS
 
 on:
-  push:
-    branches: ["main"]
+  workflow_run:
+    workflows: ["Pre-build Validation"]
+    types: [completed]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-main
+  cancel-in-progress: false
 
 jobs:
   deploy:
+    if: >
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.event == 'push' &&
+      github.event.workflow_run.head_branch == 'main'
     runs-on: ubuntu-latest
 
     env:
       IMAGE_NAME: dog-photographer
-      IMAGE_TAG: latest
-      TAR_NAME: dog-photographer.tar
+      SOURCE_SHA: ${{ github.event.workflow_run.head_sha }}
+      IMAGE_TAG: sha-${{ github.event.workflow_run.head_sha }}
+      TAR_NAME: dog-photographer-sha-${{ github.event.workflow_run.head_sha }}.tar
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          ref: ${{ env.SOURCE_SHA }}
 
       - name: Build Docker image
         run: docker build -t "${IMAGE_NAME}:${IMAGE_TAG}" .
@@ -26,7 +41,7 @@ jobs:
           ls -lh "${TAR_NAME}"
 
       - name: Copy tar to VPS
-        uses: appleboy/scp-action@v1
+        uses: appleboy/scp-action@ff85246acaad7bdce478db94a363cd2bf7c90345 # v1.0.0
         with:
           host: ${{ secrets.MIKRUS_HOST }}
           username: ${{ secrets.MIKRUS_USER }}
@@ -37,7 +52,7 @@ jobs:
           overwrite: true
 
       - name: Load image and deploy
-        uses: appleboy/ssh-action@v1.0.3
+        uses: appleboy/ssh-action@0ff4204d59e8e51228ff73bce53f80d53301dee2 # v1.2.5
         env:
           DEPLOY_DIR: ${{ vars.DEPLOY_DIR }}
           TAR_NAME: ${{ env.TAR_NAME }}
@@ -61,8 +76,18 @@ jobs:
             echo "==> Removing tar"
             rm -f "$TAR_PATH"
 
+            echo "==> Writing deploy override"
+            cat > docker-compose.deploy.override.yml <<EOF
+            services:
+              web:
+                image: ${IMAGE_NAME}:${IMAGE_TAG}
+            EOF
+
             echo "==> Deploying"
-            docker compose up -d --force-recreate --remove-orphans
+            docker compose -f docker-compose.yml -f docker-compose.deploy.override.yml up -d --force-recreate --remove-orphans
+
+            echo "==> Removing deploy override"
+            rm -f docker-compose.deploy.override.yml
 
             echo "==> Pruning unused images"
             docker image prune -f || true
