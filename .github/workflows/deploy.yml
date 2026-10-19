@@ -108,5 +108,6 @@ jobs:
         if: always()
         run: |
           rm -f "${TAR_NAME}"
-          docker rmi "${IMAGE_NAME}:${IMAGE_TAG}" "${IMAGE_NAME}:${LATEST_TAG}" || true
+          docker rmi "${IMAGE_NAME}:${IMAGE_TAG}" || true
           docker image prune -f || true
+          
