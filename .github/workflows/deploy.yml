@@ -53,7 +53,7 @@ jobs:
           key: ${{ secrets.MIKRUS_SSH_KEY }}
           port: ${{ secrets.MIKRUS_PORT }}
           source: "${{ env.TAR_NAME }}"
-          target: "${{ vars.DEPLOY_DIR }}/"
+          target: "/opt/deploy-inbox/dog-photographer/"
           overwrite: true
 
       - name: Load image and deploy
