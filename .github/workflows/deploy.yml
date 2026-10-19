@@ -10,8 +10,8 @@ jobs:
 
     env:
       IMAGE_NAME: dog-photographer
-      IMAGE_TAG: latest
-      TAR_NAME: dog-photographer.tar
+      IMAGE_TAG: ${{ github.sha }}
+      TAR_NAME: image.tar.gz.tmp
 
     steps:
       - name: Checkout repository
@@ -22,6 +22,7 @@ jobs:
 
       - name: Save Docker image to tar
         run: |
+          rm -f "${TAR_NAME}"
           docker save "${IMAGE_NAME}:${IMAGE_TAG}" -o "${TAR_NAME}"
           ls -lh "${TAR_NAME}"
 
@@ -33,42 +34,21 @@ jobs:
           key: ${{ secrets.MIKRUS_SSH_KEY }}
           port: ${{ secrets.MIKRUS_PORT }}
           source: "${{ env.TAR_NAME }}"
-          target: "${{ vars.DEPLOY_DIR }}/"
+          target: "/opt/deploy-inbox/dog-photographer/"
           overwrite: true
 
-      - name: Load image and deploy
+      - name: Run deploy script on server
         uses: appleboy/ssh-action@v1.0.3
-        env:
-          DEPLOY_DIR: ${{ vars.DEPLOY_DIR }}
-          TAR_NAME: ${{ env.TAR_NAME }}
-          IMAGE_NAME: ${{ env.IMAGE_NAME }}
-          IMAGE_TAG: ${{ env.IMAGE_TAG }}
         with:
           host: ${{ secrets.MIKRUS_HOST }}
           username: ${{ secrets.MIKRUS_USER }}
           key: ${{ secrets.MIKRUS_SSH_KEY }}
           port: ${{ secrets.MIKRUS_PORT }}
-          envs: DEPLOY_DIR,TAR_NAME,IMAGE_NAME,IMAGE_TAG
+          envs: IMAGE_TAG
           script: |
             set -euo pipefail
-            cd "$DEPLOY_DIR"
-
-            TAR_PATH="$DEPLOY_DIR/$TAR_NAME"
-
-            echo "==> Loading image"
-            docker load -i "$TAR_PATH"
-
-            echo "==> Removing tar"
-            rm -f "$TAR_PATH"
-
-            echo "==> Deploying"
-            docker compose up -d --force-recreate --remove-orphans
-
-            echo "==> Pruning unused images"
-            docker image prune -f || true
-
-            echo "==> Running containers"
-            docker ps --format "table {{.Names}}\t{{.Image}}\t{{.Status}}"
+            mv /opt/deploy-inbox/dog-photographer/image.tar.gz.tmp /opt/deploy-inbox/dog-photographer/image.tar.gz
+            sudo /usr/local/sbin/deploy-docker-app dog-photographer ${IMA
 
       - name: Cleanup runner
         if: always()
