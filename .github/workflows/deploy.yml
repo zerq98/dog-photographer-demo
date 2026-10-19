@@ -56,3 +56,4 @@ jobs:
           rm -f "${TAR_NAME}"
           docker rmi "${IMAGE_NAME}:${IMAGE_TAG}" || true
           docker image prune -f || true
+          
