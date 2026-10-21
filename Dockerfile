@@ -1,4 +1,4 @@
-FROM node:lts-alpine AS build
+FROM node:24.22.1-alpine3.23 AS build
 
 WORKDIR /app
 COPY package.json package-lock.json* ./
@@ -6,7 +6,7 @@ RUN npm ci
 COPY . .
 RUN npm run build
 
-FROM node:lts-alpine
+FROM node:24.22.1-alpine3.23
 
 RUN npm install -g serve
 WORKDIR /app
